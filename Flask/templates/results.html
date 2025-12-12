@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CBIR Results Comparison</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .result-container { margin-bottom: 30px; border-bottom: 2px solid #eee; padding-bottom: 20px; }
+        .result-image { width: 150px; height: 150px; object-fit: cover; margin: 5px; border: 1px solid #ccc; }
+        .query-image { width: 250px; height: 250px; object-fit: cover; border: 3px solid #333; }
+    </style>
+</head>
+
+<body>
+    <h1>CBIR Retrieval Comparison</h1>
+
+    <h2>Query Image:</h2>
+    <img src="{{ url_for('static', filename=query_image.replace('static/', '', 1)) }}" class="query-image">
+
+    <div class="result-container">
+        <h3>Top-5 Retrieved Images (CNN Deep Features)</h3>
+        {% for img_path in cnn_results %}
+            <img src="{{ url_for('static', filename=img_path.replace('static/', '', 1)) }}" class="result-image">
+        {% endfor %}
+    </div>
+
+    <div class="result-container">
+        <h3>Top-5 Retrieved Images (Autoencoder Features)</h3>
+        {% for img_path in ae_results %}
+            <img src="{{ url_for('static', filename=img_path.replace('static/', '', 1)) }}" class="result-image">
+        {% endfor %}
+    </div>
+    
+    <br>
+    <a href="/">Search Another Image</a>
+</body>
+</html>
