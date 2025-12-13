@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBIR Search</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background-color: #e6f7ff; }
+        .container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.2); max-width: 500px; margin: 0 auto; }
+        h1 { color: #007bff; }
+        input[type="file"] { margin: 20px 0; }
+        input[type="submit"] { padding: 10px 20px; background-color: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 1.1em; transition: background-color 0.3s; }
+        input[type="submit"]:hover { background-color: #1e7e34; }
+        .back-link { display: block; margin-top: 20px; color: #007bff; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Content-Based Image Retrieval (CBIR)</h1>
+        <p>Upload an image to find the top 5 most similar images using CNN and Autoencoder features.</p>
+        
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="image" accept="image/*" required>
+            <br>
+            <input type="submit" value="Search Database">
+        </form>
+
+        <a href="{{ url_for('home') }}" class="back-link">← Back to Menu</a>
+    </div>
+</body>
+</html>

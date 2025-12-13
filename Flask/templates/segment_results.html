@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Segmentation Results Comparison</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f4f4f4; text-align: center; }
+        h1 { color: #ff5722; margin-bottom: 30px; }
+        .results-grid { 
+            display: flex; 
+            justify-content: center; 
+            gap: 20px; 
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .image-box { 
+            text-align: center; 
+            background: white; 
+            padding: 15px; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+            width: 250px; /* Fixed width for consistency */
+        }
+        .image-box img { 
+            width: 200px; 
+            height: 200px; 
+            object-fit: contain; 
+            border: 2px solid #ccc; 
+            border-radius: 5px; 
+            margin-top: 10px;
+        }
+        .query-img {
+            border-color: #007bff !important;
+        }
+        .error-message { color: red; font-weight: bold; font-size: 0.9em; margin-top: 5px; }
+        .back-link { display: inline-block; margin-top: 30px; padding: 10px 20px; background-color: #ff9800; color: white; text-decoration: none; border-radius: 5px; }
+        .back-link:hover { background-color: #e68900; }
+    </style>
+</head>
+
+<body>
+    <h1>Image Segmentation Results Comparison</h1>
+
+    <div class="results-grid">
+        <div class="image-box">
+            <h3>Original Image</h3>
+            <img src="{{ url_for('static', filename=query_image.replace('static/', '', 1)) }}" class="query-img">
+        </div>
+
+        <div class="image-box">
+            <h3>Predicted Mask (AE)</h3>
+            {% if ae_mask %}
+                <img src="{{ url_for('static', filename=ae_mask.replace('static/', '', 1)) }}" style="border-color: #ff5722;">
+            {% else %}
+                <p class="error-message">Segmentation failed: {{ error_messages.AE }}</p>
+            {% endif %}
+        </div>
+        
+        <div class="image-box">
+            <h3>Predicted Mask (U-Net BCE)</h3>
+            {% if unet_bce_mask %}
+                <img src="{{ url_for('static', filename=unet_bce_mask.replace('static/', '', 1)) }}" style="border-color: #28a745;">
+            {% else %}
+                <p class="error-message">Segmentation failed: {{ error_messages.UNET_BCE }}</p>
+            {% endif %}
+        </div>
+        
+        <div class="image-box">
+            <h3>Predicted Mask (U-Net Jaccard)</h3>
+            {% if unet_jaccard_mask %}
+                <img src="{{ url_for('static', filename=unet_jaccard_mask.replace('static/', '', 1)) }}" style="border-color: #007bff;">
+            {% else %}
+                <p class="error-message">Segmentation failed: {{ error_messages.UNET_JACCARD }}</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <a href="{{ url_for('segment_index') }}" class="back-link">Segment Another Image</a>
+</body>
+</html>

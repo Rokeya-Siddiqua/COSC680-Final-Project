@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CBIR Results Comparison</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f4f4f4; }
+        .result-container { margin-bottom: 30px; padding: 20px; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); }
+        .image-gallery { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+        .result-image { width: 150px; height: 150px; object-fit: cover; border: 1px solid #ccc; border-radius: 5px; }
+        .query-image { width: 250px; height: 250px; object-fit: cover; border: 4px solid #007bff; border-radius: 8px; margin-bottom: 20px; }
+        h2, h3 { color: #333; border-bottom: 2px solid #eee; padding-bottom: 5px; }
+    </style>
+</head>
+
+<body>
+    <h1>CBIR Retrieval Comparison</h1>
+
+    <h2>Query Image:</h2>
+    <img src="{{ url_for('static', filename=query_image.replace('static/', '', 1)) }}" class="query-image">
+
+    <div class="result-container">
+        <h3>Top-5 Retrieved Images (ResNet50 CNN Deep Features)</h3>
+        <div class="image-gallery">
+            {% for img_path in cnn_results %}
+                <img src="{{ url_for('static', filename=img_path.replace('static/', '', 1)) }}" class="result-image">
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="result-container">
+        <h3>Top-5 Retrieved Images (Convolutional Autoencoder Features)</h3>
+        <div class="image-gallery">
+            {% for img_path in ae_results %}
+                <img src="{{ url_for('static', filename=img_path.replace('static/', '', 1)) }}" class="result-image">
+            {% endfor %}
+        </div>
+    </div>
+    
+    <br>
+    <a href="{{ url_for('cbir_index') }}">Search Another Image</a> | 
+    <a href="{{ url_for('home') }}">Back to Menu</a>
+</body>
+</html>
